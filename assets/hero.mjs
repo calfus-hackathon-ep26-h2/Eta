@@ -220,19 +220,19 @@ const SCENES = [
 
 // ── layout ──────────────────────────────────────────────────────────────────
 const W = 1000
-const H = 566
-const CARD = { x: 24, y: 200, w: 952, h: 342 }
+const H = 650
+const CARD = { x: 24, y: 210, w: 952, h: 416 }
 const BAR_H = 34
 const BODY_Y = CARD.y + BAR_H
-const FOOT_Y = CARD.y + CARD.h - 66
+const FOOT_Y = CARD.y + CARD.h - 74
 const LEFT = { x: 44, w: 576 }
 const RIGHT = { x: 660, w: 296 }
 const SPLIT = 640
 
 function chainRows(chain) {
-  const rowH = 34
-  const pitch = 42
-  const top = BODY_Y + 32
+  const rowH = 38
+  const pitch = 52
+  const top = BODY_Y + 38
   return chain
     .map((s, i) => {
       const y = top + i * pitch
@@ -242,21 +242,21 @@ function chainRows(chain) {
       const connector =
         i === 0
           ? ''
-          : `<line x1="70" y1="${y - 8}" x2="70" y2="${y}" stroke="${
+          : `<line x1="70" y1="${y - 14}" x2="70" y2="${y}" stroke="${
               struck ? C.teal : C.line
             }" stroke-width="1.5"/>` +
-            t(82, y - 1, s.dep ?? '', { size: 9.5, fill: C.faint })
+            t(82, y - 4, s.dep ?? '', { size: 9.5, fill: C.faint })
       return (
         connector +
         rect(LEFT.x, y, LEFT.w, rowH, { rx: 9, fill, stroke, sw: s.status === 'failed' ? 1.6 : 1 }) +
-        t(LEFT.x + 12, y + 21, s.key, { size: 10, mono: true, fill: C.faint }) +
-        t(LEFT.x + 50, y + 14, s.tool, {
+        t(LEFT.x + 12, y + 23, s.key, { size: 10, mono: true, fill: C.faint }) +
+        t(LEFT.x + 50, y + 16, s.tool, {
           size: 11.5,
           mono: true,
           fill: struck ? C.faint : C.ink,
           deco: struck ? 'line-through' : '',
         }) +
-        t(LEFT.x + 50, y + 27, s.line, { size: 10.5, fill: C.muted }) +
+        t(LEFT.x + 50, y + 30, s.line, { size: 10.5, fill: C.muted }) +
         chip(LEFT.x + LEFT.w - 12, y + rowH / 2, text, tone)
       )
     })
@@ -264,42 +264,42 @@ function chainRows(chain) {
 }
 
 function planRows(plan) {
-  const pitch = 40
-  const top = BODY_Y + 30
+  const pitch = 50
+  const top = BODY_Y + 36
   return plan
     .map(([chipText, tone, title, why], i) => {
       const y = top + i * pitch
       return (
         (i > 0
-          ? `<line x1="${LEFT.x}" y1="${y - 8}" x2="${LEFT.x + LEFT.w}" y2="${y - 8}" stroke="${C.line}"/>`
+          ? `<line x1="${LEFT.x}" y1="${y - 13}" x2="${LEFT.x + LEFT.w}" y2="${y - 8}" stroke="${C.line}"/>`
           : '') +
-        chip(LEFT.x + 112, y + 15, chipText, tone) +
-        t(LEFT.x + 126, y + 13, title, { size: 12, weight: 600 }) +
-        t(LEFT.x + 126, y + 27, why, { size: 10.5, fill: C.muted })
+        chip(LEFT.x + 112, y + 16, chipText, tone) +
+        t(LEFT.x + 126, y + 14, title, { size: 12, weight: 600 }) +
+        t(LEFT.x + 126, y + 30, why, { size: 10.5, fill: C.muted })
       )
     })
     .join('')
 }
 
 function worldPanel(world) {
-  let y = BODY_Y + 34
+  let y = BODY_Y + 40
   let out = ''
   for (const [name, records] of Object.entries(world)) {
     out += t(RIGHT.x, y, name, { size: 11, weight: 600, fill: C.muted })
-    y += 10
+    y += 14
     for (const r of records) {
       out +=
-        rect(RIGHT.x, y, RIGHT.w, 28, { rx: 8, fill: C.paper, stroke: C.line }) +
-        t(RIGHT.x + 12, y + 18, r.id, {
+        rect(RIGHT.x, y, RIGHT.w, 32, { rx: 8, fill: C.paper, stroke: C.line }) +
+        t(RIGHT.x + 12, y + 20, r.id, {
           size: 10.5,
           mono: true,
           fill: r.struck ? C.faint : C.ink,
           deco: r.struck ? 'line-through' : '',
         }) +
-        t(RIGHT.x + RIGHT.w - 12, y + 18, r.value, { size: 11, fill: C.ink, anchor: 'end' })
-      y += 36
+        t(RIGHT.x + RIGHT.w - 12, y + 20, r.value, { size: 11, fill: C.ink, anchor: 'end' })
+      y += 44
     }
-    y += 10
+    y += 22
   }
   return out
 }
@@ -313,9 +313,9 @@ function actRail(active) {
     const on = i === active
     const stroke = on ? C.teal : done ? '#9fd9d0' : C.line
     return (
-      `<line x1="${x}" y1="152" x2="${x + colW - 10}" y2="152" stroke="${stroke}" stroke-width="${on ? 2.5 : 1.5}"/>` +
-      t(x, 170, num, { size: 10, mono: true, fill: on ? C.teal : C.faint }) +
-      t(x, 187, title, {
+      `<line x1="${x}" y1="158" x2="${x + colW - 10}" y2="158" stroke="${stroke}" stroke-width="${on ? 2.5 : 1.5}"/>` +
+      t(x, 176, num, { size: 10, mono: true, fill: on ? C.teal : C.faint }) +
+      t(x, 194, title, {
         size: 12.5,
         weight: on ? 700 : 400,
         fill: on ? C.ink : done ? C.muted : C.faint,
@@ -327,8 +327,8 @@ function actRail(active) {
 function scene(s, i) {
   const moneyX = CARD.x + CARD.w - 20
   const gate = s.gate
-    ? rect(moneyX - 224, FOOT_Y + 14, 108, 30, { rx: 8, fill: C.ink }) +
-      t(moneyX - 170, FOOT_Y + 33, s.gate, {
+    ? rect(moneyX - 232, FOOT_Y + 20, 116, 32, { rx: 8, fill: C.ink }) +
+      t(moneyX - 174, FOOT_Y + 40, s.gate, {
         size: 11.5,
         weight: 600,
         fill: C.paper,
@@ -359,16 +359,16 @@ function scene(s, i) {
     }) +
     (s.mode === 'chain' ? chainRows(s.chain) : planRows(s.plan)) +
     worldPanel(s.world) +
-    t(LEFT.x, FOOT_Y + 26, s.narration[0], { size: 12.5 }) +
-    t(LEFT.x, FOOT_Y + 43, s.narration[1] ?? '', { size: 12.5 }) +
+    t(LEFT.x, FOOT_Y + 30, s.narration[0], { size: 12.5 }) +
+    t(LEFT.x, FOOT_Y + 50, s.narration[1] ?? '', { size: 12.5 }) +
     gate +
-    t(moneyX, FOOT_Y + 32, s.money, {
+    t(moneyX, FOOT_Y + 38, s.money, {
       size: 21,
       weight: 700,
       fill: s.moneyTone,
       anchor: 'end',
     }) +
-    t(moneyX, FOOT_Y + 47, s.moneyCaption, { size: 10.5, fill: C.faint, anchor: 'end' }) +
+    t(moneyX, FOOT_Y + 54, s.moneyCaption, { size: 10.5, fill: C.faint, anchor: 'end' }) +
     '</g>'
   )
 }
@@ -394,17 +394,17 @@ const style = `
 `
 
 const backdrop =
-  `<path d="M-20 300 C 60 300 60 206 110 206" fill="none" stroke="rgb(10 10 10 / 0.10)" stroke-width="1.4"/>` +
-  `<path d="M-20 300 C 54 300 54 400 100 400" fill="none" stroke="rgb(10 10 10 / 0.10)" stroke-width="1.4"/>` +
-  `<path d="M1020 300 C 940 300 940 206 890 206" fill="none" stroke="rgb(10 10 10 / 0.10)" stroke-width="1.4"/>` +
-  `<path d="M1020 300 C 946 300 946 400 900 400" fill="none" stroke="rgb(10 10 10 / 0.10)" stroke-width="1.4"/>` +
-  `<path class="dash" d="M100 400 C 54 400 54 300 -20 300" fill="none" stroke="rgb(11 122 112 / 0.45)" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>` +
-  `<path class="dash" d="M900 400 C 946 400 946 300 1020 300" fill="none" stroke="rgb(11 122 112 / 0.45)" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>` +
+  `<path d="M-40 330 C 10 330 10 236 -4 236" fill="none" stroke="rgb(10 10 10 / 0.10)" stroke-width="1.4"/>` +
+  `<path d="M-40 330 C 4 330 4 440 -8 440" fill="none" stroke="rgb(10 10 10 / 0.10)" stroke-width="1.4"/>` +
+  `<path d="M1040 330 C 990 330 990 236 1004 236" fill="none" stroke="rgb(10 10 10 / 0.10)" stroke-width="1.4"/>` +
+  `<path d="M1040 330 C 996 330 996 440 1008 440" fill="none" stroke="rgb(10 10 10 / 0.10)" stroke-width="1.4"/>` +
+  `<path class="dash" d="M-8 440 C 4 440 4 330 -40 330" fill="none" stroke="rgb(11 122 112 / 0.45)" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>` +
+  `<path class="dash" d="M1008 440 C 996 440 996 330 1040 330" fill="none" stroke="rgb(11 122 112 / 0.45)" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>` +
   [
-    [110, 206],
-    [100, 400],
-    [890, 206],
-    [900, 400],
+    [-4, 236],
+    [-8, 440],
+    [1004, 236],
+    [1008, 440],
   ]
     .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="5" fill="#fff" stroke="rgb(10 10 10 / 0.18)" stroke-width="1.4"/>`)
     .join('')
