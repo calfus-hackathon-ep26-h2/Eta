@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/hero.svg" alt="UndoGraph — an agent fails halfway and the four writes that already landed are undone in reverse order." width="100%">
+</p>
+
 # UndoGraph
 
 **Safe, approved, verified undo for what AI agents do in the real world.**
