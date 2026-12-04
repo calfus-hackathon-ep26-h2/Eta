@@ -17,4 +17,4 @@ AI agents now take real actions: charging cards, granting access, creating users
 _Coming soon._
 
 ## Team
-Aman · Himanshu · Madhura · Praveen · + UI team
+Aman · Himanshu · Madhura · Praveen ·  Harshal · Gaurav · Shreya
